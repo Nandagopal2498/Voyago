@@ -1,0 +1,439 @@
+[
+  {
+    "slug": "kyoto",
+    "name": "Kyoto, Japan",
+    "country": "Japan",
+    "tagline": "Temples, bamboo groves, and lantern-lit alleys.",
+    "summary": "Japan's cultural heartland blends centuries-old wooden temples, serene bamboo groves, and intimate machiya dining districts—all easy to navigate on foot and by local rail.",
+    "estimatedCost": 120000,
+    "daysCount": 4,
+    "bestTime": "Mar – May & Oct – Nov",
+    "dailyBudgetRange": "₹12,000 – ₹30,000 / day",
+    "heroImage": "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=80",
+    "topPlaces": [
+      {
+        "name": "Fushimi Inari Shrine",
+        "description": "Iconic mountainside trail of vermilion torii gates open 24 hours.",
+        "image": "https://images.unsplash.com/photo-1478436127897-769e1b3f0f36?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        "name": "Arashiyama Bamboo Grove",
+        "description": "Soaring green bamboo pathways best experienced before 9:00 AM.",
+        "image": "https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        "name": "Kinkaku-ji Pavilion",
+        "description": "Gold-leaf Zen temple reflecting over the Mirror Pond gardens.",
+        "image": "https://images.unsplash.com/photo-1545569341-9eb8b30979d9?auto=format&fit=crop&w=600&q=80"
+      }
+    ],
+    "localFood": [
+      {
+        "name": "Nishiki Market Skewers & Yuba",
+        "description": "Fresh tofu skin, grilled octopus, and sesame soft serve.",
+        "priceRange": "₹500–₹1,250"
+      },
+      {
+        "name": "Kyoto Ramen & Gyoza",
+        "description": "Rich chicken broth bowls along Pontocho Alley.",
+        "priceRange": "₹650–₹1,200"
+      },
+      {
+        "name": "Uji Matcha Parfait",
+        "description": "Ceremonial-grade green tea desserts in Gion tea houses.",
+        "priceRange": "₹750–₹1,350"
+      }
+    ],
+    "stays": [
+      {
+        "tier": "Budget",
+        "name": "Piece Hostel Sanjo",
+        "description": "Design-forward private & shared rooms near Nishiki.",
+        "pricePerNight": 4600
+      },
+      {
+        "tier": "Mid-range",
+        "name": "The Pocket Hotel Kyoto",
+        "description": "Quiet minimalist rooms steps from Kawaramachi Station.",
+        "pricePerNight": 12000
+      },
+      {
+        "tier": "Luxury",
+        "name": "Hoshinoya Kyoto",
+        "description": "Riverside ryokan reached by private wooden boat in Arashiyama.",
+        "pricePerNight": 52000
+      }
+    ],
+    "gettingAround": "Use an ICOCA or Suica transit card on your phone for subways, JR lines, and buses. Renting a bicycle is great along the Kamo River flat paths.",
+    "safetyTips": "Kyoto is very safe day and night. Carry a small coin pouch for temple entry fees, avoid eating while walking on narrow lanes, and respect no-photo signs in private Gion alleys."
+  },
+  {
+    "slug": "amalfi-coast",
+    "name": "Amalfi Coast, Italy",
+    "country": "Italy",
+    "tagline": "Coastal hikes, lemon groves, and boat coves.",
+    "summary": "Cliffside pastel villages, terraced lemon groves, and crystal-clear Tyrrhenian coves connected by scenic ferries and coastal buses.",
+    "estimatedCost": 155000,
+    "daysCount": 5,
+    "bestTime": "May – Sep",
+    "dailyBudgetRange": "₹18,000 – ₹40,000 / day",
+    "heroImage": "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1000&q=80",
+    "topPlaces": [
+      {
+        "name": "Positano Spiaggia Grande",
+        "description": "Iconic pebble beach framed by vertical pastel cliffside houses.",
+        "image": "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        "name": "Ravello Villa Cimbrone",
+        "description": "Clifftop gardens and the Terrace of Infinity overlooking the sea.",
+        "image": "https://images.unsplash.com/photo-1534445867742-43195f401b6c?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        "name": "Path of the Gods",
+        "description": "Panoramic ridge hike between Bomerano and Nocelle.",
+        "image": "https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=600&q=80"
+      }
+    ],
+    "localFood": [
+      {
+        "name": "Scialatielli ai Frutti di Mare",
+        "description": "Handmade thick pasta with fresh clams, mussels, and cherry tomatoes.",
+        "priceRange": "₹1,400–₹2,400"
+      },
+      {
+        "name": "Delizia al Limone",
+        "description": "Sponge cake filled and glazed with Amalfi lemon cream.",
+        "priceRange": "₹550–₹900"
+      },
+      {
+        "name": "Cuoppo di Mare",
+        "description": "Paper cone of crispy fried calamari, anchovies, and prawns.",
+        "priceRange": "₹700–₹1,200"
+      },
+      {
+        "name": "Sfogliatella Santa Rosa",
+        "description": "Flaky shell pastry filled with ricotta, semolina, and candied fruit.",
+        "priceRange": "₹350–₹650"
+      }
+    ],
+    "stays": [
+      {
+        "tier": "Budget",
+        "name": "Hostel Brikette Positano",
+        "description": "Sunny terrace dorms and private rooms above the bay.",
+        "pricePerNight": 6500
+      },
+      {
+        "tier": "Mid-range",
+        "name": "Hotel Floridiana Amalfi",
+        "description": "Historic central stay minutes from the Duomo.",
+        "pricePerNight": 16500
+      },
+      {
+        "tier": "Luxury",
+        "name": "Le Sirenuse Positano",
+        "description": "Iconic cliffside palazzo with Michelin-starred dining.",
+        "pricePerNight": 68000
+      }
+    ],
+    "gettingAround": "Take Travelmar or NLG ferries between Positano, Amalfi, and Capri to skip coastal road traffic. SITA Sud buses run along the SS163 coastal road but fill up midday.",
+    "safetyTips": "Wear grippy shoes for steep stone staircases and carry a light scarf for church visits."
+  },
+  {
+    "slug": "ubud",
+    "name": "Ubud, Bali",
+    "country": "Indonesia",
+    "tagline": "Rice terraces, waterfalls, and wellness retreats.",
+    "summary": "Bali's lush inland heartland of emerald rice paddies, sacred water temples, artisan markets, and tranquil jungle spas.",
+    "estimatedCost": 92000,
+    "daysCount": 4,
+    "bestTime": "Apr – Oct",
+    "dailyBudgetRange": "₹8,000 – ₹22,000 / day",
+    "heroImage": "https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=1000&q=80",
+    "topPlaces": [
+      {
+        "name": "Tegallalang Rice Terraces",
+        "description": "Tiered emerald paddies best visited at sunrise.",
+        "image": "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        "name": "Sacred Monkey Forest",
+        "description": "Mossy temple sanctuary shaded by giant banyan trees.",
+        "image": "https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        "name": "Tirta Empul Temple",
+        "description": "Historic holy spring water temple for purification rituals.",
+        "image": "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=600&q=80"
+      }
+    ],
+    "localFood": [
+      {
+        "name": "Babi Guling & Nasi Campur",
+        "description": "Spiced Balinese roast with sambal and crispy shallots.",
+        "priceRange": "₹350–₹800"
+      },
+      {
+        "name": "Tropical Smoothie Bowl",
+        "description": "Dragonfruit, mango, and toasted coconut in Penestanan.",
+        "priceRange": "₹450–₹750"
+      }
+    ],
+    "stays": [
+      {
+        "tier": "Budget",
+        "name": "Puri Garden Hostel",
+        "description": "Social boutique stay with daily yoga and pool.",
+        "pricePerNight": 2400
+      },
+      {
+        "tier": "Mid-range",
+        "name": "Alaya Resort Ubud",
+        "description": "Rice-field views right off Jalan Hanoman.",
+        "pricePerNight": 9500
+      },
+      {
+        "tier": "Luxury",
+        "name": "Four Seasons Sayan",
+        "description": "Iconic lotus-pond suspension bridge jungle villas.",
+        "pricePerNight": 55000
+      }
+    ],
+    "gettingAround": "Hire a private driver for day trips to waterfalls and temples, or use Grab/Gojek scooters for short hops.",
+    "safetyTips": "Drink only bottled or filtered water, and wear a sarong when entering temple grounds."
+  },
+  {
+    "slug": "lisbon",
+    "name": "Lisbon, Portugal",
+    "country": "Portugal",
+    "tagline": "Hillside viewpoints, trams, and pastelerias.",
+    "summary": "Sun-drenched Atlantic capital of tiled facades, vintage yellow trams, fado music, and flaky pastel de nata tarts.",
+    "estimatedCost": 105000,
+    "daysCount": 4,
+    "bestTime": "Apr – Jun",
+    "dailyBudgetRange": "₹11,000 – ₹25,000 / day",
+    "heroImage": "https://images.unsplash.com/photo-1585208798174-6cedd86e019a?auto=format&fit=crop&w=1000&q=80",
+    "topPlaces": [
+      {
+        "name": "Alfama & Miradouro de Santa Luzia",
+        "description": "Maze of cobblestone alleys overlooking the Tagus River.",
+        "image": "https://images.unsplash.com/photo-1548707309-dcebeab9ea9b?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        "name": "Belém Tower & Jerónimos",
+        "description": "16th-century maritime landmarks along the riverfront.",
+        "image": "https://images.unsplash.com/photo-1588591795084-1770cb3be374?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        "name": "LX Factory",
+        "description": "Creative industrial hub with bookstores and rooftop bars.",
+        "image": "https://images.unsplash.com/photo-1569959220744-ff553539f492?auto=format&fit=crop&w=600&q=80"
+      }
+    ],
+    "localFood": [
+      {
+        "name": "Pastéis de Belém",
+        "description": "Warm custard tarts dusted with cinnamon.",
+        "priceRange": "₹180–₹400"
+      },
+      {
+        "name": "Bacalhau à Brás",
+        "description": "Shredded salted cod with crispy potatoes and eggs.",
+        "priceRange": "₹1,100–₹1,800"
+      }
+    ],
+    "stays": [
+      {
+        "tier": "Budget",
+        "name": "Home Lisbon Hostel",
+        "description": "Award-winning central hostel with homemade dinners.",
+        "pricePerNight": 3500
+      },
+      {
+        "tier": "Mid-range",
+        "name": "AlmaLusa Baixa/Chiado",
+        "description": "Boutique 18th-century townhouse on a quiet square.",
+        "pricePerNight": 13500
+      },
+      {
+        "tier": "Luxury",
+        "name": "Four Seasons Hotel Ritz",
+        "description": "Classic hilltop luxury overlooking Eduardo VII Park.",
+        "pricePerNight": 48000
+      }
+    ],
+    "gettingAround": "Use a Navegante card for metro, Carris trams, and the Elevador de Santa Justa.",
+    "safetyTips": "Watch your pockets on crowded Tram 28 and wear comfortable shoes for steep cobblestones."
+  },
+  {
+    "slug": "goa",
+    "name": "Goa, India",
+    "country": "India",
+    "tagline": "Sunlit beaches, Portuguese heritage, and spice plantations.",
+    "summary": "India's coastal escape blending palm-fringed beaches, pastel Latin Quarters in Fontainhas, and laid-back seafood shacks.",
+    "estimatedCost": 35000,
+    "daysCount": 4,
+    "bestTime": "Nov – Feb",
+    "dailyBudgetRange": "₹4,500 – ₹12,000 / day",
+    "heroImage": "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=1000&q=80",
+    "topPlaces": [
+      { "name": "Fontainhas Latin Quarter", "description": "Color-washed Portuguese villas and quiet heritage cafés in Panjim.", "image": "https://images.unsplash.com/photo-1587922546307-776227941871?auto=format&fit=crop&w=600&q=80" },
+      { "name": "Palolem Beach", "description": "Crescent bay in South Goa ideal for kayaking and sunset walks.", "image": "https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=600&q=80" },
+      { "name": "Chapora Fort", "description": "Hilltop laterite fort overlooking Vagator Beach and the Arabian Sea.", "image": "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=600&q=80" }
+    ],
+    "localFood": [
+      { "name": "Goan Fish Curry & Rice", "description": "Tangy coconut-kokum curry with fresh catch.", "priceRange": "₹350–₹750" },
+      { "name": "Bebinca", "description": "Traditional layered coconut milk dessert.", "priceRange": "₹180–₹350" }
+    ],
+    "stays": [
+      { "tier": "Budget", "name": "The Hosteller Goa", "description": "Social hostel near Anjuna.", "pricePerNight": 1200 },
+      { "tier": "Mid-range", "name": "Panjim Inn", "description": "Heritage mansion stay in Fontainhas.", "pricePerNight": 4800 },
+      { "tier": "Luxury", "name": "Taj Fort Aguada", "description": "Cliffside sea-view resort in Sinquerim.", "pricePerNight": 22000 }
+    ],
+    "gettingAround": "Rent a scooter for flexible coastal hops or book local taxis for longer North-to-South transfers.",
+    "safetyTips": "Wear a helmet on scooters, carry cash for beach shacks, and swim only in lifeguarded zones."
+  },
+  {
+    "slug": "jaipur",
+    "name": "Jaipur, India",
+    "country": "India",
+    "tagline": "Pink sandstone palaces, hilltop forts, and bustling bazaars.",
+    "summary": "Rajasthan's royal capital ofAmber Fort, Hawa Mahal, block-printed textiles, and rooftop dining overlooking historic courtyards.",
+    "estimatedCost": 32000,
+    "daysCount": 3,
+    "bestTime": "Oct – Mar",
+    "dailyBudgetRange": "₹4,000 – ₹14,000 / day",
+    "heroImage": "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1000&q=80",
+    "topPlaces": [
+      { "name": "Amer Fort", "description": "Grand hilltop Rajputana fort with Sheesh Mahal mirror palace.", "image": "https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=600&q=80" },
+      { "name": "Hawa Mahal", "description": "Iconic five-story honeycomb facade in the Old City.", "image": "https://images.unsplash.com/photo-1599661046289-e31897846e41?auto=format&fit=crop&w=600&q=80" },
+      { "name": "City Palace", "description": "Royal courtyards, museums, and ornate Peacock Gate.", "image": "https://images.unsplash.com/photo-1524230507669-5ff97982bb5e?auto=format&fit=crop&w=600&q=80" }
+    ],
+    "localFood": [
+      { "name": "Dal Baati Churma", "description": "Baked wheat dumplings with spiced lentils and sweet churma.", "priceRange": "₹300–₹650" },
+      { "name": "Pyaaz Kachori & Lassi", "description": "Flaky onion pastry paired with earthen-cup lassi.", "priceRange": "₹120–₹250" }
+    ],
+    "stays": [
+      { "tier": "Budget", "name": "Moustache Jaipur", "description": "Rooftop hostel with fort views.", "pricePerNight": 1100 },
+      { "tier": "Mid-range", "name": "Alsisar Haveli", "description": "Restored heritage haveli with courtyard pool.", "pricePerNight": 5500 },
+      { "tier": "Luxury", "name": "Rambagh Palace", "description": "Former royal residence with lush gardens.", "pricePerNight": 45000 }
+    ],
+    "gettingAround": "Use Jaipur Metro for central hops and Uber/auto-rickshaws for Amer Fort.",
+    "safetyTips": "Carry sun protection, negotiate auto fares upfront, and buy textiles from government-certified emporiums."
+  },
+  {
+    "slug": "paris",
+    "name": "Paris, France",
+    "country": "France",
+    "tagline": "Art museums, riverside cafés, and illuminated boulevards.",
+    "summary": "Classic European capital of world-class museums, Seine river walks, neighborhood boulangeries, and Montmartre views.",
+    "estimatedCost": 165000,
+    "daysCount": 5,
+    "bestTime": "Apr – Jun & Sep – Oct",
+    "dailyBudgetRange": "₹22,000 – ₹44,000 / day (avg ₹33,000)",
+    "heroImage": "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1000&q=80",
+    "topPlaces": [
+      { "name": "Louvre Museum", "description": "World's largest art museum housed in a historic riverside palace.", "image": "https://images.unsplash.com/photo-1565099824688-e93eb20fe622?auto=format&fit=crop&w=600&q=80" },
+      { "name": "Montmartre & Sacré-Cœur", "description": "Hilltop artists' quarter with panoramic city views.", "image": "https://images.unsplash.com/photo-1550340499-a6c60fc8287c?auto=format&fit=crop&w=600&q=80" },
+      { "name": "Le Marais", "description": "Historic cobblestones, boutiques, and Place des Vosges.", "image": "https://images.unsplash.com/photo-1522093007474-d86e9bf7ba6f?auto=format&fit=crop&w=600&q=80" }
+    ],
+    "localFood": [
+      { "name": "Croissant & Café Crème", "description": "Flaky butter pastry at a neighborhood boulangerie.", "priceRange": "₹450–₹800" },
+      { "name": "Steak Frites / Galette", "description": "Classic bistro lunch in Saint-Germain.", "priceRange": "₹1,600–₹2,800" },
+      { "name": "French Onion Soup", "description": "Caramelized onion broth topped with melted Gruyère crouton.", "priceRange": "₹900–₹1,500" },
+      { "name": "Assorted Macarons", "description": "Delicate almond meringue confections from a patisserie.", "priceRange": "₹800–₹1,600" }
+    ],
+    "stays": [
+      { "tier": "Budget", "name": "Generator Paris", "description": "Modern design hostel near Canal Saint-Martin.", "pricePerNight": 4500 },
+      { "tier": "Mid-range", "name": "Hotel Fabric", "description": "Boutique industrial-chic stay in Oberkampf.", "pricePerNight": 16000 },
+      { "tier": "Luxury", "name": "Le Bristol Paris", "description": "Palace hotel near Champs-Élysées.", "pricePerNight": 72000 }
+    ],
+    "gettingAround": "Use the Paris Metro with a Navigo Easy card and walk along the Seine.",
+    "safetyTips": "Keep bags zipped in crowded Metro stations and book Louvre/Eiffel tickets in advance."
+  },
+  {
+    "slug": "tokyo",
+    "name": "Tokyo, Japan",
+    "country": "Japan",
+    "tagline": "Neon skylines, serene shrines, and world-class ramen.",
+    "summary": "Dazzling blend of ultra-modern districts like Shibuya and Shinjuku alongside historic Asakusa temples and tranquil parks.",
+    "estimatedCost": 140000,
+    "daysCount": 5,
+    "bestTime": "Mar – May & Oct – Nov",
+    "dailyBudgetRange": "₹14,000 – ₹32,000 / day",
+    "heroImage": "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=1000&q=80",
+    "topPlaces": [
+      { "name": "Senso-ji Temple", "description": "Tokyo's oldest Buddhist temple in historic Asakusa.", "image": "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=600&q=80" },
+      { "name": "Meiji Jingu Shrine", "description": "Forested Shinto shrine steps from Harajuku.", "image": "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=600&q=80" },
+      { "name": "Shibuya Crossing", "description": "Iconic scramble intersection and rooftop observatories.", "image": "https://images.unsplash.com/photo-1536098561742-ca998e48cbcc?auto=format&fit=crop&w=600&q=80" }
+    ],
+    "localFood": [
+      { "name": "Tonkotsu Ramen", "description": "Rich pork-bone broth noodles in Shinjuku.", "priceRange": "₹700–₹1,200" },
+      { "name": "Tsukiji Sushi & Tamago", "description": "Fresh market sushi and grilled skewers.", "priceRange": "₹1,000–₹2,200" }
+    ],
+    "stays": [
+      { "tier": "Budget", "name": "Nui. Hostel & Bar", "description": "Stylish riverside hostel in Kuramae.", "pricePerNight": 3800 },
+      { "tier": "Mid-range", "name": "Hotel Gracery Shinjuku", "description": "Central stay near Kabukicho.", "pricePerNight": 13500 },
+      { "tier": "Luxury", "name": "Aman Tokyo", "description": "Skyline sanctuary in Otemachi.", "pricePerNight": 68000 }
+    ],
+    "gettingAround": "Use a Suica/PASMO card on JR Yamanote Line and Tokyo Metro.",
+    "safetyTips": "Tokyo is exceptionally safe; carry a small trash pouch as public bins are rare."
+  },
+  {
+    "slug": "manali",
+    "name": "Manali, India",
+    "country": "India",
+    "tagline": "Pine valleys, Himalayan passes, and cozy riverside cafés.",
+    "summary": "High-altitude Himachal retreat offering cedar forests, Solang Valley adventures, and laid-back Old Manali cafés.",
+    "estimatedCost": 28000,
+    "daysCount": 4,
+    "bestTime": "Mar – Jun & Dec – Feb",
+    "dailyBudgetRange": "₹3,500 – ₹10,000 / day",
+    "heroImage": "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1000&q=80",
+    "topPlaces": [
+      { "name": "Solang Valley", "description": "Alpine meadow for paragliding, zorbing, and winter snow.", "image": "https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=600&q=80" },
+      { "name": "Hadimba Devi Temple", "description": "Ancient wooden pagoda temple set in cedar woods.", "image": "https://images.unsplash.com/photo-1593181629936-11c609b8db9b?auto=format&fit=crop&w=600&q=80" },
+      { "name": "Old Manali", "description": "Bohemian village lanes with riverfront cafés and bakeries.", "image": "https://images.unsplash.com/photo-1589308078059-be1415eab4c3?auto=format&fit=crop&w=600&q=80" }
+    ],
+    "localFood": [
+      { "name": "Himachali Siddu & Trout", "description": "Steamed stuffed bread and fresh river trout.", "priceRange": "₹300–₹700" },
+      { "name": "Hot Thukpa & Momos", "description": "Warm Tibetan noodle soup in Old Manali.", "priceRange": "₹180–₹350" }
+    ],
+    "stays": [
+      { "tier": "Budget", "name": "Zostel Old Manali", "description": "Mountain-view hostel with common lounge.", "pricePerNight": 950 },
+      { "tier": "Mid-range", "name": "Johnson Lodge", "description": "Classic orchard-side rooms near Mall Road.", "pricePerNight": 4200 },
+      { "tier": "Luxury", "name": "Span Resort & Spa", "description": "Riverside luxury cottages along the Beas.", "pricePerNight": 16500 }
+    ],
+    "gettingAround": "Walk around Old Manali and hire local cabs for Solang Valley and Atal Tunnel.",
+    "safetyTips": "Pack layered thermals and check Rohtang/Atal Tunnel weather advisories in winter."
+  },
+  {
+    "slug": "santorini",
+    "name": "Santorini, Greece",
+    "country": "Greece",
+    "tagline": "Caldera sunsets, whitewashed domes, and volcanic beaches.",
+    "summary": "Iconic Cycladic island of cliffside Oia villages, blue-domed churches, and sunset sails across the Aegean Sea.",
+    "estimatedCost": 175000,
+    "daysCount": 4,
+    "bestTime": "May – Oct",
+    "dailyBudgetRange": "₹20,000 – ₹45,000 / day",
+    "heroImage": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=80",
+    "topPlaces": [
+      { "name": "Oia Sunset Point", "description": "Famous cliffside village of whitewashed caves and blue domes.", "image": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=600&q=80" },
+      { "name": "Fira to Oia Caldera Trail", "description": "Scenic 10 km cliffside walk along the volcanic rim.", "image": "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=600&q=80" },
+      { "name": "Red Beach Akrotiri", "description": "Dramatic red volcanic cliffs meeting clear blue water.", "image": "https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?auto=format&fit=crop&w=600&q=80" }
+    ],
+    "localFood": [
+      { "name": "Gyros & Tzatziki", "description": "Grilled pita wrap with fresh herbs and yogurt.", "priceRange": "₹450–₹850" },
+      { "name": "Grilled Octopus & Fava", "description": "Aegean seafood overlooking Ammoudi Bay.", "priceRange": "₹1,800–₹3,200" }
+    ],
+    "stays": [
+      { "tier": "Budget", "name": "Caveland Hostel", "description": "Converted 18th-century cave rooms in Karterados.", "pricePerNight": 4800 },
+      { "tier": "Mid-range", "name": "Aressana Spa Hotel", "description": "Cycladic boutique hotel in Fira.", "pricePerNight": 18000 },
+      { "tier": "Luxury", "name": "Canaves Oia Epitome", "description": "Private infinity-pool suites facing the caldera.", "pricePerNight": 65000 }
+    ],
+    "gettingAround": "Use KTEL buses from Fira hub or rent an ATV for exploring southern beaches.",
+    "safetyTips": "Wear sunblock and carry water on the Fira–Oia hike; reserve sunset dinner tables early."
+  }
+]

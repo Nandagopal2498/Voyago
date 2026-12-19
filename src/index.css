@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --color-primary: #005C55;
+  --color-primary-container: #0F766E;
+  --color-secondary: #A73A00;
+  --color-secondary-container: #FD651E;
+  --color-tertiary: #7F4025;
+  --color-surface: #F7FAF8;
+  --color-surface-card: #FFFFFF;
+  --color-surface-container: #EBEFED;
+  --color-outline: #6E7977;
+  --color-outline-subtle: #DCE3E0;
+  --color-text-primary: #111918;
+  --color-text-secondary: #4B5755;
+  --color-success: #15803D;
+  --color-warning: #B45309;
+  --color-error: #BA1A1A;
+  --color-error-container: #FFDAD6;
+  --color-inverse-primary: #80D5CB;
+}
+
+.dark {
+  --color-primary: #80D5CB;
+  --color-primary-container: #0F766E;
+  --color-secondary: #FFB596;
+  --color-secondary-container: #FD651E;
+  --color-tertiary: #F3B79B;
+  --color-surface: #0D1413;
+  --color-surface-card: #151F1E;
+  --color-surface-container: #1D2927;
+  --color-outline: #899592;
+  --color-outline-subtle: #2A3835;
+  --color-text-primary: #ECF2F0;
+  --color-text-secondary: #A5B3B0;
+  --color-success: #4ADE80;
+  --color-warning: #FBBF24;
+  --color-error: #FFB4AB;
+  --color-error-container: #93000A;
+  --color-inverse-primary: #005C55;
+}
+
+@theme {
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "Red Hat Mono", monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  * {
+    caret-color: transparent;
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"] {
+    caret-color: auto;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono);
+    font-weight: 500;
+  }
+}
+
+/* Custom range slider for budget */
+input[type="range"].voyago-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--color-surface-container);
+  outline: none;
+}
+
+input[type="range"].voyago-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #005C55;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+.dark input[type="range"].voyago-slider::-webkit-slider-thumb {
+  background: #80D5CB;
+  border-color: #151F1E;
+}
+
+input[type="range"].voyago-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #005C55;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUpChat {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes heartPop {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.3);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-slide-up-chat {
+  animation: slideUpChat 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-heart-pop {
+  animation: heartPop 0.3s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
