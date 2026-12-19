@@ -33,6 +33,7 @@ interface VoyagoState {
   toggleFavourite: (slug: string) => void;
   recentlyViewed: string[];
   addRecentlyViewed: (slug: string) => void;
+  clearRecentlyViewed: () => void;
   pendingTripConfig: {
     destination: string;
     dates: string;
@@ -154,6 +155,14 @@ export const useVoyagoStore = create<VoyagoState>((set, get) => ({
       }
       return { recentlyViewed: next };
     }),
+  clearRecentlyViewed: () => {
+    try {
+      localStorage.removeItem('voyago_recent');
+    } catch {
+      // ignore
+    }
+    set({ recentlyViewed: [] });
+  },
   pendingTripConfig: (() => {
     try {
       const raw = localStorage.getItem('voyago_pending_trip');

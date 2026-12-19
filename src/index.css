@@ -168,6 +168,14 @@ input[type="range"].voyago-slider::-moz-range-thumb {
   animation: heartPop 0.3s ease-out;
 }
 
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
 
   *,

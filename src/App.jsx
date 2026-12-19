@@ -18,13 +18,14 @@ import {
   Route as RouteIcon,
   MessageSquare,
   X,
+  ChevronDown,
 } from 'lucide-react';
 import { Button, Chip, Card } from './components/ui';
 import { Navbar } from './components/Navbar.tsx';
 import { Footer } from './components/Footer';
 import { DestinationCard } from './components/DestinationCard';
 import { DateRangePicker, getDefaultDateRange } from './components/DateRangePicker';
-import { sanitizeDateRange } from './lib/dateUtils';
+import { sanitizeDateRange, isInSeason, getToday, addDays, formatDateRange } from './lib/dateUtils';
 import { getDayCountFromDates } from './lib/externalApis';
 import { FloatingAIChat } from './components/FloatingAIChat';
 import { PlanningScreen } from './components/PlanningScreen';
@@ -63,8 +64,10 @@ const INTERESTS = [
 
 function HomePage() {
   const navigate = useNavigate();
-  const { pendingTripConfig, setPendingTripConfig, recentlyViewed } = useVoyagoStore();
+  const { pendingTripConfig, setPendingTripConfig, recentlyViewed, clearRecentlyViewed } = useVoyagoStore();
   const [heroIdx, setHeroIdx] = useState(0);
+  const [popularBestNowOnly, setPopularBestNowOnly] = useState(false);
+  const [openFaq, setOpenFaq] = useState(-1);
 
   const heroSlides = ['goa', 'amalfi-coast', 'jaipur']
     .map((slug) => destinations.find((d) => d.slug === slug))
@@ -80,10 +83,11 @@ function HomePage() {
 
   const [heroPaused, setHeroPaused] = useState(false);
   const [shareFeedback, setShareFeedback] = useState('');
+  const [activeTemplate, setActiveTemplate] = useState('');
 
   useEffect(() => {
     if (heroPaused) return;
-    const t = setInterval(() => setHeroIdx((i) => (i + 1) % heroSlides.length), 5000);
+    const t = setInterval(() => setHeroIdx((i) => (i + 1) % heroSlides.length), 6000);
     return () => clearInterval(t);
   }, [heroPaused]);
 
@@ -416,10 +420,26 @@ function HomePage() {
                             </span>
                           )}
                       </p>
-                      {isOffSeasonForm && (
-                        <p className="text-[11px] font-medium text-[#B45309] dark:text-[#FBBF24]">
-                          Off-season for {destination.split(',')[0]} ({matchedDest?.bestTime} best)
-                        </p>
+                      {isOffSeasonForm && matchedDest && (
+                        <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-[#B45309] dark:text-[#FBBF24]">
+                          <span>Off-season for {destination.split(',')[0]} ({matchedDest.bestTime} best)</span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const base = getToday();
+                              for (let offset = 1; offset <= 12; offset++) {
+                                const cand = new Date(base.getFullYear(), base.getMonth() + offset, 10);
+                                if (isInSeason(matchedDest.bestTime, cand)) {
+                                  setDates(formatDateRange(cand, addDays(cand, Math.max(1, daysCount - 1))));
+                                  break;
+                                }
+                              }
+                            }}
+                            className="underline text-[#005C55] dark:text-[#80D5CB] hover:opacity-80 cursor-pointer"
+                          >
+                            Switch to best month
+                          </button>
+                        </div>
                       )}
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
@@ -482,67 +502,207 @@ function HomePage() {
           </div>
         </section>
 
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
-            <div>
-              <h2 className="font-heading font-bold text-2xl">Popular destinations</h2>
-              <p className="text-sm text-[var(--color-text-secondary)] mt-1">Tap any destination to explore local highlights or build an instant itinerary.</p>
-            </div>
-            <button type="button" onClick={() => navigate('/explore')} className="inline-flex items-center gap-1 text-xs font-semibold text-[#005C55] dark:text-[#80D5CB] hover:underline cursor-pointer">
-              <span>View all destinations</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8">
+          <div className="mb-5">
+            <h2 className="font-heading font-bold text-xl">Quick-start templates</h2>
+            <p className="text-sm text-[var(--color-text-secondary)] mt-1">
+              Pick a trip style to pre-fill travelers, budget, and pace in one tap.
+            </p>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {destinations.slice(0, 4).map((dest) => (
-              <DestinationCard
-                key={dest.slug}
-                dest={dest}
-                onClick={() => navigate(`/destination/${dest.slug}`)}
-              />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+            {[
+              { title: 'Weekend Getaway', desc: 'Short 2–3 day escape with slow mornings and zero rush.', travelers: 2, budget: 45000, style: 'Relaxed' },
+              { title: 'Honeymoon', desc: 'Boutique stays, sunset cruises, and private dining.', travelers: 2, budget: 180000, style: 'Luxury' },
+              { title: 'Backpacking', desc: 'Hostels, local transit passes, and street food trails.', travelers: 1, budget: 35000, style: 'Budget' },
+              { title: 'Family Trip', desc: 'Kid-friendly parks, easy transfers, and balanced pacing.', travelers: 4, budget: 140000, style: 'Family' },
+              { title: 'Solo Trip', desc: 'Walkable neighborhoods, cafés, and flexible cultural stops.', travelers: 1, budget: 75000, style: 'Cultural' },
+            ].map((tpl) => (
+              <Card
+                key={tpl.title}
+                onClick={() => {
+                  setTravelers(tpl.travelers);
+                  setBudget(tpl.budget);
+                  setTravelStyle(tpl.style);
+                  setActiveTemplate(tpl.title);
+                  setTimeout(() => setActiveTemplate(''), 1200);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                className={`p-4 flex flex-col justify-between gap-4 cursor-pointer hover:border-[#005C55]/50 hover:-translate-y-0.5 hover:shadow-md transition-all ${
+                  activeTemplate === tpl.title ? 'ring-2 ring-[#005C55] border-[#005C55]' : ''
+                }`}
+              >
+                <div className="space-y-1.5">
+                  <h3 className="font-heading font-bold text-sm">{tpl.title}</h3>
+                  <p className="text-xs text-[var(--color-text-secondary)] leading-relaxed">{tpl.desc}</p>
+                </div>
+                <div className="flex items-center justify-between text-[11px] pt-2 border-t border-[var(--color-outline-subtle)]">
+                  <span className="text-[var(--color-text-secondary)]">
+                    {tpl.travelers} {tpl.travelers === 1 ? 'guest' : 'guests'}
+                  </span>
+                  <span className="tabular-nums font-semibold text-[#005C55] dark:text-[#80D5CB]">
+                    {formatINR(tpl.budget)}
+                  </span>
+                </div>
+              </Card>
             ))}
           </div>
         </section>
 
-        {recentlyViewed.length > 0 && (
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in-up">
-            <h2 className="font-heading font-bold text-xl mb-4">Recently viewed</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {recentlyViewed
-                .map((slug) => destinations.find((d) => d.slug === slug))
-                .filter(Boolean)
-                .map((dest) => (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+            <div>
+              <h2 className="font-heading font-bold text-2xl">Popular destinations</h2>
+              <p className="text-sm text-[var(--color-text-secondary)] mt-1">Tap any destination to explore local highlights or build an instant itinerary.</p>
+            </div>
+            <div className="flex items-center gap-3">
+              <Chip
+                selected={popularBestNowOnly}
+                onClick={() => setPopularBestNowOnly((v) => !v)}
+              >
+                Best time now
+              </Chip>
+              <button type="button" onClick={() => navigate('/explore')} className="inline-flex items-center gap-1 text-xs font-semibold text-[#005C55] dark:text-[#80D5CB] hover:underline cursor-pointer">
+                <span>View all destinations</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {destinations
+              .slice(0, 4)
+              .filter((d) => !popularBestNowOnly || isInSeason(d.bestTime, getToday()))
+              .map((dest) => (
+                <DestinationCard
+                  key={dest.slug}
+                  dest={dest}
+                  onClick={() => navigate(`/destination/${dest.slug}`)}
+                />
+              ))}
+          </div>
+        </section>
+
+        {(() => {
+          const popularSlugs = new Set(destinations.slice(0, 4).map((d) => d.slug));
+          const recentList = recentlyViewed
+            .filter((slug) => !popularSlugs.has(slug))
+            .map((slug) => destinations.find((d) => d.slug === slug))
+            .filter(Boolean);
+          if (recentList.length === 0) return null;
+          return (
+            <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-fade-in-up">
+              <div className="flex items-center justify-between mb-4">
+                <h2 className="font-heading font-bold text-xl">Recently viewed</h2>
+                <button
+                  type="button"
+                  onClick={clearRecentlyViewed}
+                  className="text-xs font-medium text-[var(--color-text-secondary)] hover:text-[#BA1A1A] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#005C55] rounded px-2 py-1"
+                >
+                  Clear
+                </button>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                {recentList.map((dest) => (
                   <DestinationCard
                     key={dest.slug}
                     dest={dest}
                     onClick={() => navigate(`/destination/${dest.slug}`)}
                   />
                 ))}
-            </div>
-          </section>
-        )}
+              </div>
+            </section>
+          );
+        })()}
 
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 pb-20">
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
           <div className="mb-6">
             <h2 className="font-heading font-bold text-2xl">How Voyago works</h2>
             <p className="text-sm text-[var(--color-text-secondary)] mt-1">From rough idea to a shareable, map-backed itinerary in three quick steps.</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+          <div className="relative grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+            <div className="hidden md:block absolute top-11 left-[16%] right-[16%] border-t-2 border-dashed border-[#005C55]/25 pointer-events-none" />
             {[
-              { step: '1. Set your vibe', desc: 'Enter where you are headed, your dates, budget, and interests—no sign-up or account needed.', icon: SlidersHorizontal },
-              { step: '2. Get a routed plan', desc: 'Voyago sequences morning, afternoon, and evening stops with realistic transit times and costs.', icon: RouteIcon },
-              { step: '3. Tweak & share', desc: 'Ask the AI assistant to slow down a day or swap spots, then save locally or share via link.', icon: MessageSquare },
-            ].map(({ step, desc, icon: Icon }) => (
-              <Card key={step} className="p-6 space-y-3 h-full flex flex-col">
-                <div className="w-9 h-9 rounded-xl bg-[#005C55]/10 dark:bg-[#80D5CB]/15 text-[#005C55] dark:text-[#80D5CB] flex items-center justify-center">
-                  <Icon className="w-4 h-4" />
+              { num: 1, step: 'Set your vibe', desc: 'Enter where you are headed, your dates, budget, and interests—no sign-up or account needed.', icon: SlidersHorizontal },
+              { num: 2, step: 'Get a routed plan', desc: 'Voyago sequences morning, afternoon, and evening stops with realistic transit times and costs.', icon: RouteIcon },
+              { num: 3, step: 'Tweak & share', desc: 'Ask the AI assistant to slow down a day or swap spots, then save locally or share via link.', icon: MessageSquare },
+            ].map(({ num, step, desc, icon: Icon }) => (
+              <Card key={step} className="relative z-10 p-6 space-y-3 h-full flex flex-col">
+                <div className="flex items-center justify-between">
+                  <div className="w-9 h-9 rounded-xl bg-[#005C55]/10 dark:bg-[#80D5CB]/15 text-[#005C55] dark:text-[#80D5CB] flex items-center justify-center">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <span className="w-6 h-6 rounded-full bg-[#005C55] text-white text-xs font-bold flex items-center justify-center">
+                    {num}
+                  </span>
                 </div>
-                <h3 className="font-heading font-bold text-base">{step}</h3>
+                <h3 className="font-heading font-bold text-base">{num}. {step}</h3>
                 <p className="text-xs leading-relaxed text-[var(--color-text-secondary)]">{desc}</p>
               </Card>
             ))}
           </div>
+        </section>
+
+        <section id="faq" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+          <div className="max-w-[800px] mx-auto">
+            <div className="mb-5 text-center">
+              <h2 className="font-heading font-bold text-2xl">Frequently asked questions</h2>
+              <p className="text-sm text-[var(--color-text-secondary)] mt-1">Everything you need to know before planning your route.</p>
+            </div>
+            <div className="space-y-3">
+              {[
+                { q: 'Is it free?', a: 'Yes. Planning itineraries, viewing destination guides, exporting trips, and saving locally in your browser are completely free.' },
+                { q: 'Do I need to log in?', a: 'No account or login is required. Your drafts, favourites, notes, and saved trips stay in this browser.' },
+                { q: 'Where are trips saved?', a: 'Trips are saved locally in your browser storage (localStorage). You can also copy a shareable link or export a JSON backup on My Trips.' },
+                { q: 'How accurate are prices?', a: 'All hotel rates, food prices, and entry costs in ₹ are planning estimates based on typical mid-range rates and exclude flights.' },
+              ].map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <Card key={item.q} className="overflow-hidden transition-all duration-250">
+                    <button
+                      type="button"
+                      aria-expanded={isOpen}
+                      onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                      className="w-full px-5 py-4 flex items-center justify-between gap-4 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#005C55]"
+                    >
+                      <span className="font-heading font-bold text-sm">{item.q}</span>
+                      <ChevronDown className={`w-4 h-4 shrink-0 text-[var(--color-text-secondary)] transition-transform duration-250 ${isOpen ? 'rotate-180' : ''}`} />
+                    </button>
+                    <div
+                      className={`grid transition-all duration-250 ease-out ${
+                        isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <div className="px-5 pb-4 text-xs leading-relaxed text-[var(--color-text-secondary)]">
+                          {item.a}
+                        </div>
+                      </div>
+                    </div>
+                  </Card>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-16">
+          <Card className="p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-[#005C55]/10 via-[var(--color-surface-card)] to-[#FD651E]/10 border-[#005C55]/20">
+            <div className="space-y-1">
+              <h2 className="font-heading font-bold text-xl">Ready for your next trip?</h2>
+              <p className="text-xs text-[var(--color-text-secondary)]">
+                Pick a destination, tune your ₹ budget, and get a day-by-day route in seconds.
+              </p>
+            </div>
+            <Button
+              onClick={() => {
+                document.getElementById('planner-form')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="group shrink-0"
+            >
+              <span>Plan my trip</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </Button>
+          </Card>
         </section>
       </main>
 

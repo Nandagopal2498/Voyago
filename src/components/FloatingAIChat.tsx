@@ -262,13 +262,13 @@ export function FloatingAIChat() {
         type="button"
         onClick={() => setChatOpen(!chatOpen)}
         aria-label="Ask Voyago AI"
-        className={`fixed bottom-5 right-5 z-40 inline-flex items-center rounded-full bg-[#A73A00] hover:bg-[#FD651E] text-white text-sm font-semibold shadow-lg transition-all duration-300 cursor-pointer ${
-          isScrolled && !chatOpen ? 'p-3.5' : 'gap-2 px-5 py-3'
+        className={`fixed bottom-5 right-5 z-40 inline-flex items-center rounded-full bg-[#A73A00] hover:bg-[#FD651E] text-white text-sm font-semibold shadow-lg transition-all duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FD651E] focus-visible:ring-offset-2 ${
+          isScrolled && !chatOpen ? 'p-3.5' : 'p-3.5 sm:gap-2 sm:px-5 sm:py-3'
         }`}
       >
         <MessageSquare className="w-4 h-4 shrink-0" />
         <span
-          className={`overflow-hidden whitespace-nowrap transition-all duration-300 ${
+          className={`hidden sm:inline overflow-hidden whitespace-nowrap transition-all duration-300 ${
             isScrolled && !chatOpen ? 'max-w-0 opacity-0' : 'max-w-[140px] opacity-100'
           }`}
         >

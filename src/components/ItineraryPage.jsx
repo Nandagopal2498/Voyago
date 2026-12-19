@@ -1191,7 +1191,7 @@ export function ItineraryPage({
                         </span>
                         <p className="text-xs font-semibold">{s.name}</p>
                         <p className="font-mono-num text-xs text-[#A73A00] dark:text-[#FFB596]">
-                          {formatINR(s.price)}/nt · {nights}n × {rooms}r
+                          {formatINR(s.price)}/nt · {nights} {nights === 1 ? 'night' : 'nights'} · {rooms} {rooms === 1 ? 'room' : 'rooms'}
                         </p>
                       </div>
                       <button

@@ -77,12 +77,12 @@
     "daysCount": 5,
     "bestTime": "May – Sep",
     "dailyBudgetRange": "₹18,000 – ₹40,000 / day",
-    "heroImage": "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1000&q=80",
+    "heroImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Positano_Sunset.JPG/3840px-Positano_Sunset.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "topPlaces": [
       {
         "name": "Positano Spiaggia Grande",
         "description": "Iconic pebble beach framed by vertical pastel cliffside houses.",
-        "image": "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=600&q=80"
+        "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Positano_Sunset.JPG/3840px-Positano_Sunset.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
       },
       {
         "name": "Ravello Villa Cimbrone",
@@ -420,13 +420,15 @@
     "dailyBudgetRange": "₹20,000 – ₹45,000 / day",
     "heroImage": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1000&q=80",
     "topPlaces": [
-      { "name": "Oia Sunset Point", "description": "Famous cliffside village of whitewashed caves and blue domes.", "image": "https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=600&q=80" },
+      { "name": "Oia Sunset Point", "description": "Famous cliffside village of whitewashed caves and blue domes.", "image": "https://images.unsplash.com/photo-1601581875039-e899893d520c?auto=format&fit=crop&w=600&q=80" },
       { "name": "Fira to Oia Caldera Trail", "description": "Scenic 10 km cliffside walk along the volcanic rim.", "image": "https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=600&q=80" },
       { "name": "Red Beach Akrotiri", "description": "Dramatic red volcanic cliffs meeting clear blue water.", "image": "https://images.unsplash.com/photo-1613395877344-13d4a8e0d49e?auto=format&fit=crop&w=600&q=80" }
     ],
     "localFood": [
       { "name": "Gyros & Tzatziki", "description": "Grilled pita wrap with fresh herbs and yogurt.", "priceRange": "₹450–₹850" },
-      { "name": "Grilled Octopus & Fava", "description": "Aegean seafood overlooking Ammoudi Bay.", "priceRange": "₹1,800–₹3,200" }
+      { "name": "Grilled Octopus & Fava", "description": "Aegean seafood overlooking Ammoudi Bay.", "priceRange": "₹1,800–₹3,200" },
+      { "name": "Tomatokeftedes", "description": "Crispy Santorini cherry tomato & herb fritters.", "priceRange": "₹600–₹1,100" },
+      { "name": "Saganaki & Baklava", "description": "Honey-drizzled fried cheese & flaky pistachio pastry.", "priceRange": "₹550–₹1,050" }
     ],
     "stays": [
       { "tier": "Budget", "name": "Caveland Hostel", "description": "Converted 18th-century cave rooms in Karterados.", "pricePerNight": 4800 },

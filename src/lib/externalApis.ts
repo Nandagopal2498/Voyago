@@ -31,9 +31,57 @@ export function buildDayLabels(dates: string, count: number): string[] {
   });
 }
 
+export interface GeocodedPlace {
+  name: string;
+  city: string;
+  state: string;
+  country: string;
+  lat: number;
+  lng: number;
+  displayName: string;
+}
+
+export async function searchPlacesNominatim(query: string): Promise<GeocodedPlace[]> {
+  const q = query.trim();
+  if (!q) return [];
+  const fetchNom = async (countryBias: boolean) => {
+    const url = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(q)}&format=jsonv2&addressdetails=1&limit=5${
+      countryBias ? '&countrycodes=in' : ''
+    }`;
+    const res = await fetch(url, { headers: { Accept: 'application/json' } });
+    if (!res.ok) return [];
+    return (await res.json()) as any[];
+  };
+  try {
+    let rows = await fetchNom(true);
+    if (!rows || rows.length === 0) rows = await fetchNom(false);
+    return (rows || []).map((r) => {
+      const addr = r.address || {};
+      const city = addr.city || addr.town || addr.village || addr.county || r.name || q;
+      const state = addr.state || '';
+      const country = addr.country || '';
+      return {
+        name: r.name || q,
+        city,
+        state,
+        country,
+        lat: Number(r.lat),
+        lng: Number(r.lon),
+        displayName: [r.name, city !== r.name ? city : '', state, country].filter(Boolean).join(', '),
+      };
+    });
+  } catch {
+    return [];
+  }
+}
+
 export async function geocodeDestination(
   destination: string
 ): Promise<{ lat: number; lng: number } | null> {
+  const places = await searchPlacesNominatim(destination);
+  if (places.length > 0) {
+    return { lat: places[0].lat, lng: places[0].lng };
+  }
   try {
     const query = encodeURIComponent(destination.split(',')[0].trim());
     const res = await fetch(

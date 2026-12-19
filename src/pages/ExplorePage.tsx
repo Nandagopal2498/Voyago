@@ -1,6 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { Search, Compass, X, MapPin, Plane, Hotel, ArrowRight } from 'lucide-react';
+import {
+  Search,
+  Compass,
+  X,
+  MapPin,
+  Plane,
+  Hotel,
+  ArrowRight,
+  ArrowUp,
+  Heart,
+  LayoutGrid,
+  List,
+  ChevronDown,
+  Check,
+} from 'lucide-react';
 import destinations from '../data/destinations.json';
 import { DestinationGuide } from '../types/voyago';
 import { Navbar } from '../components/Navbar';
@@ -10,6 +24,7 @@ import { DestinationCard } from '../components/DestinationCard';
 import { Button, Card, Chip } from '../components/ui';
 import { useVoyagoStore } from '../store/useVoyagoStore';
 import { formatINR } from '../lib/format';
+import { isInSeason, getToday } from '../lib/dateUtils';
 
 type FilterType =
   | 'All'
@@ -22,21 +37,7 @@ type FilterType =
   | 'Food & Culture'
   | 'Under ₹50,000'
   | 'Favourites';
-type SortType = 'Recommended' | 'Price: Low to High' | 'Price: High to Low';
-
-function isBestThisMonth(bestTime: string): boolean {
-  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-  const currentIdx = new Date().getMonth();
-  const currentMon = months[currentIdx];
-  if (bestTime.includes(currentMon)) return true;
-  const ranges = [...bestTime.matchAll(/([A-Za-z]{3})\s*[–-]\s*([A-Za-z]{3})/g)];
-  return ranges.some(([, s, e]) => {
-    const si = months.indexOf(s);
-    const ei = months.indexOf(e);
-    if (si === -1 || ei === -1) return false;
-    return si <= ei ? currentIdx >= si && currentIdx <= ei : currentIdx >= si || currentIdx <= ei;
-  });
-}
+type SortType = 'Recommended' | 'Price: Low to High' | 'Price: High to Low' | 'Best time now';
 
 export function ExplorePage() {
   const navigate = useNavigate();
@@ -44,21 +45,46 @@ export function ExplorePage() {
   const { favourites, setPendingTripConfig } = useVoyagoStore();
   const [customDest, setCustomDest] = useState('');
   const [query, setQuery] = useState(() => searchParams.get('q') || '');
+  const [debouncedQuery, setDebouncedQuery] = useState(() => searchParams.get('q') || '');
   const [filter, setFilter] = useState<FilterType>(() => (searchParams.get('filter') as FilterType) || 'All');
   const [sortBy, setSortBy] = useState<SortType>(() => (searchParams.get('sort') as SortType) || 'Recommended');
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>(() =>
+    searchParams.get('view') === 'list' ? 'list' : 'grid'
+  );
+  const [sortOpen, setSortOpen] = useState(false);
+  const [monthFilter, setMonthFilter] = useState<string>('Any');
+  const [durationFilter, setDurationFilter] = useState<string>('Any');
+  const [favToast, setFavToast] = useState('');
   const [quickViewDest, setQuickViewDest] = useState<DestinationGuide | null>(null);
   const [quickViewFlights, setQuickViewFlights] = useState(false);
+  const [isBarSticky, setIsBarSticky] = useState(false);
+  const [showBackToTop, setShowBackToTop] = useState(false);
+
+  useEffect(() => {
+    const t = window.setTimeout(() => setDebouncedQuery(query), 150);
+    return () => window.clearTimeout(t);
+  }, [query]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setIsBarSticky(window.scrollY > 140);
+      setShowBackToTop(window.scrollY > 400);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const next = new URLSearchParams();
-    if (query.trim()) next.set('q', query.trim());
+    if (debouncedQuery.trim()) next.set('q', debouncedQuery.trim());
     if (filter !== 'All') next.set('filter', filter);
     if (sortBy !== 'Recommended') next.set('sort', sortBy);
+    if (viewMode === 'list') next.set('view', 'list');
     setSearchParams(next, { replace: true });
-  }, [query, filter, sortBy, setSearchParams]);
+  }, [debouncedQuery, filter, sortBy, viewMode, setSearchParams]);
 
   const filtered = (destinations as DestinationGuide[]).filter((d) => {
-    const q = query.trim().toLowerCase();
+    const q = debouncedQuery.trim().toLowerCase();
     const matchesQuery =
       !q ||
       d.name.toLowerCase().includes(q) ||
@@ -70,7 +96,7 @@ export function ExplorePage() {
       filter === 'All'
         ? true
         : filter === 'Best this month'
-        ? isBestThisMonth(d.bestTime)
+        ? isInSeason(d.bestTime, getToday())
         : filter === 'Favourites'
         ? favourites.includes(d.slug)
         : filter === 'Under ₹50,000'
@@ -87,21 +113,49 @@ export function ExplorePage() {
         ? text.includes('adventure') || text.includes('hike') || text.includes('passes')
         : text.includes('food') || text.includes('culture') || text.includes('ramen') || text.includes('bazaar');
 
-    return matchesQuery && matchesFilter;
+    const matchesDuration =
+      durationFilter === 'Any' ? true : d.daysCount === Number(durationFilter);
+
+    const matchesMonth =
+      monthFilter === 'Any'
+        ? true
+        : isInSeason(
+            d.bestTime,
+            new Date(2026, ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].indexOf(monthFilter), 15)
+          );
+
+    return matchesQuery && matchesFilter && matchesDuration && matchesMonth;
   });
 
   const list = [...filtered].sort((a, b) => {
     if (sortBy === 'Price: Low to High') return a.estimatedCost - b.estimatedCost;
     if (sortBy === 'Price: High to Low') return b.estimatedCost - a.estimatedCost;
+    if (sortBy === 'Best time now') {
+      const sa = isInSeason(a.bestTime, getToday()) ? 0 : 1;
+      const sb = isInSeason(b.bestTime, getToday()) ? 0 : 1;
+      return sa - sb;
+    }
     return 0;
   });
 
-  const hasActiveFilters = query.trim().length > 0 || filter !== 'All' || sortBy !== 'Recommended';
+  const handleFavToast = (added: boolean, name: string) => {
+    setFavToast(added ? `Added ${name.split(',')[0]} to favourites` : `Removed ${name.split(',')[0]} from favourites`);
+    window.setTimeout(() => setFavToast(''), 2200);
+  };
+
+  const hasActiveFilters =
+    query.trim().length > 0 ||
+    filter !== 'All' ||
+    sortBy !== 'Recommended' ||
+    monthFilter !== 'Any' ||
+    durationFilter !== 'Any';
 
   const resetFilters = () => {
     setQuery('');
     setFilter('All');
     setSortBy('Recommended');
+    setMonthFilter('Any');
+    setDurationFilter('Any');
   };
 
   return (
@@ -112,7 +166,10 @@ export function ExplorePage() {
           <div>
             <h1 className="font-heading font-bold text-3xl">Explore destinations</h1>
             <p className="text-sm text-[var(--color-text-secondary)] mt-1">
-              Curated local guides with top places, food prices, and stay recommendations.
+              Pick a place, see the best time to go, and plan in seconds.
+            </p>
+            <p className="text-[11px] text-[var(--color-outline)] mt-0.5">
+              Flights not included · All estimates in ₹
             </p>
           </div>
           <div className="relative w-full sm:w-72">
@@ -123,14 +180,28 @@ export function ExplorePage() {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search destinations..."
               aria-label="Search destinations"
-              className="w-full pl-10 pr-4 py-2 rounded-full bg-[var(--color-surface-card)] border border-[var(--color-outline-subtle)] text-sm focus:outline-none focus:border-[#005C55]"
+              className="w-full pl-10 pr-9 py-2 rounded-full bg-[var(--color-surface-card)] border border-[var(--color-outline-subtle)] text-sm focus:outline-none focus:border-[#005C55] focus-visible:ring-2 focus-visible:ring-[#005C55]"
             />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery('')}
+                aria-label="Clear search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            )}
           </div>
         </div>
 
-        {/* Filter Pills, Result Count & Sort */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 sm:flex-wrap no-scrollbar">
+        {/* Sticky Filter Pills, Result Count, View Toggle & Custom Sort */}
+        <div
+          className={`sticky top-16 z-20 py-2.5 px-3 rounded-2xl bg-[var(--color-surface)]/95 backdrop-blur-md transition-shadow duration-200 mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-3 ${
+            isBarSticky ? 'shadow-md border border-[var(--color-outline-subtle)]' : ''
+          }`}
+        >
+          <div className="flex flex-wrap items-center gap-1.5 py-0.5 flex-1 min-w-0">
             {(
               [
                 'All',
@@ -145,62 +216,148 @@ export function ExplorePage() {
                 'Favourites',
               ] as FilterType[]
             ).map((f) => (
-              <Chip key={f} selected={filter === f} onClick={() => setFilter(f)} className="shrink-0">
+              <Chip
+                key={f}
+                selected={filter === f}
+                onClick={() => setFilter(f)}
+                className="shrink-0 !px-2.5 !py-1 !text-[11px] active:scale-95 transition-all duration-200"
+              >
                 {f}
               </Chip>
             ))}
           </div>
 
-          <div className="flex items-center gap-3 text-xs shrink-0">
-            <span className="whitespace-nowrap text-[var(--color-text-secondary)]">
+          <div className="flex items-center justify-between lg:justify-end gap-2.5 text-xs shrink-0">
+            <span className="whitespace-nowrap font-medium text-[var(--color-text-secondary)]">
               {list.length} {list.length === 1 ? 'destination' : 'destinations'}
             </span>
             {hasActiveFilters && (
               <button
                 type="button"
                 onClick={resetFilters}
-                className="text-[#005C55] dark:text-[#80D5CB] font-semibold hover:underline cursor-pointer"
+                className="whitespace-nowrap text-[#005C55] dark:text-[#80D5CB] font-semibold hover:underline cursor-pointer"
               >
-                Clear filters
+                Clear all
               </button>
             )}
             <select
-              id="explore-sort"
-              aria-label="Sort by"
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value as SortType)}
-              className="px-3 py-1.5 rounded-full bg-[var(--color-surface-card)] border border-[var(--color-outline-subtle)] text-xs font-medium focus:outline-none focus:border-[#005C55] cursor-pointer"
+              aria-label="Filter by month"
+              value={monthFilter}
+              onChange={(e) => setMonthFilter(e.target.value)}
+              className="px-2.5 py-1.5 rounded-full bg-[var(--color-surface-card)] border border-[var(--color-outline-subtle)] text-xs font-medium focus:outline-none focus:border-[#005C55] cursor-pointer"
             >
-              <option value="Recommended">Recommended</option>
-              <option value="Price: Low to High">Price: Low to High</option>
-              <option value="Price: High to Low">Price: High to Low</option>
+              <option value="Any">Any month</option>
+              {['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'].map((m) => (
+                <option key={m} value={m}>{m}</option>
+              ))}
             </select>
+            <select
+              aria-label="Filter by duration"
+              value={durationFilter}
+              onChange={(e) => setDurationFilter(e.target.value)}
+              className="px-2.5 py-1.5 rounded-full bg-[var(--color-surface-card)] border border-[var(--color-outline-subtle)] text-xs font-medium focus:outline-none focus:border-[#005C55] cursor-pointer"
+            >
+              <option value="Any">Any days</option>
+              <option value="3">3 days</option>
+              <option value="4">4 days</option>
+              <option value="5">5 days</option>
+            </select>
+            <div className="inline-flex rounded-full bg-[var(--color-surface-card)] border border-[var(--color-outline-subtle)] p-0.5">
+              <button
+                type="button"
+                onClick={() => setViewMode('grid')}
+                aria-label="Grid view"
+                className={`p-1.5 rounded-full cursor-pointer transition-colors ${
+                  viewMode === 'grid' ? 'bg-[#005C55] text-white' : 'text-[var(--color-text-secondary)]'
+                }`}
+              >
+                <LayoutGrid className="w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('list')}
+                aria-label="List view"
+                className={`p-1.5 rounded-full cursor-pointer transition-colors ${
+                  viewMode === 'list' ? 'bg-[#005C55] text-white' : 'text-[var(--color-text-secondary)]'
+                }`}
+              >
+                <List className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setSortOpen((o) => !o)}
+                aria-haspopup="listbox"
+                aria-expanded={sortOpen}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--color-surface-card)] border border-[var(--color-outline-subtle)] text-xs font-medium hover:border-[#005C55] cursor-pointer transition-colors"
+              >
+                <span>{sortBy}</span>
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${sortOpen ? 'rotate-180' : ''}`} />
+              </button>
+              {sortOpen && (
+                <div
+                  role="listbox"
+                  className="absolute right-0 mt-1.5 w-44 rounded-2xl bg-[var(--color-surface-card)] border border-[var(--color-outline-subtle)] shadow-xl p-1.5 z-30 animate-fade-in-up"
+                >
+                  {(['Recommended', 'Price: Low to High', 'Price: High to Low', 'Best time now'] as SortType[]).map((opt) => (
+                    <button
+                      key={opt}
+                      type="button"
+                      role="option"
+                      aria-selected={sortBy === opt}
+                      onClick={() => {
+                        setSortBy(opt);
+                        setSortOpen(false);
+                      }}
+                      className={`w-full px-3 py-1.5 rounded-xl text-left text-xs flex items-center justify-between cursor-pointer transition-colors ${
+                        sortBy === opt
+                          ? 'bg-[#005C55]/10 text-[#005C55] dark:text-[#80D5CB] font-semibold'
+                          : 'hover:bg-[var(--color-surface-container)]'
+                      }`}
+                    >
+                      <span>{opt}</span>
+                      {sortBy === opt && <Check className="w-3.5 h-3.5" />}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </div>
 
         {list.length === 0 ? (
           <Card className="p-10 text-center space-y-3 max-w-md mx-auto">
             <div className="w-11 h-11 rounded-full bg-[#005C55]/10 text-[#005C55] dark:text-[#80D5CB] flex items-center justify-center mx-auto">
-              <Compass className="w-5 h-5" />
+              {filter === 'Favourites' ? <Heart className="w-5 h-5" /> : <Compass className="w-5 h-5" />}
             </div>
-            <h2 className="font-heading font-bold text-base">No matching destinations</h2>
+            <h2 className="font-heading font-bold text-base">
+              {filter === 'Favourites' && favourites.length === 0
+                ? 'No favourites yet'
+                : 'No destinations match. Clear filters'}
+            </h2>
             <p className="text-xs text-[var(--color-text-secondary)]">
-              Try clearing your search or choosing another filter.
+              {filter === 'Favourites' && favourites.length === 0
+                ? 'Tap the heart on any destination card to save it to your favourites.'
+                : 'Try clearing your search or choosing another filter.'}
             </p>
             <Button variant="secondary" onClick={resetFilters} className="!text-xs">
-              Clear filters
+              Clear all
             </Button>
           </Card>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className={viewMode === 'list' ? 'space-y-4' : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5'}>
             {list.map((dest, idx) => (
               <div
                 key={dest.slug}
-                style={{ animationDelay: `${idx * 40}ms` }}
+                style={{ animationDelay: `${idx * 60}ms` }}
                 className="animate-fade-in-up"
               >
                 <DestinationCard
                   dest={dest}
+                  viewMode={viewMode}
+                  highlightQuery={debouncedQuery}
+                  onFavouriteToggle={handleFavToast}
                   onQuickView={() => {
                     setQuickViewDest(dest);
                     setQuickViewFlights(false);
@@ -209,26 +366,26 @@ export function ExplorePage() {
                 />
               </div>
             ))}
-            {list.length % 4 === 2 && (
-              <Card className="sm:col-span-2 p-6 flex flex-col gap-4 bg-gradient-to-br from-[#005C55]/8 via-[var(--color-surface-card)] to-[#FD651E]/8 border-dashed border-2 border-[#005C55]/25">
-                <div className="space-y-1.5">
+            {viewMode === 'grid' && list.length % 4 === 2 && (
+              <Card className="sm:col-span-2 p-6 flex flex-col justify-center gap-4 bg-gradient-to-br from-[#005C55]/8 via-[var(--color-surface-card)] to-[#FD651E]/8 border-dashed border-2 border-[#005C55]/30 transition-all">
+                <div className="space-y-1">
                   <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#005C55]/10 text-[#005C55] dark:text-[#80D5CB]">
                     <Compass className="w-3 h-3" /> Custom itinerary
                   </span>
                   <h2 className="font-heading font-bold text-xl">Have somewhere else in mind?</h2>
-                  <p className="text-xs text-[var(--color-text-secondary)] max-w-lg leading-relaxed">
+                  <p className="text-xs text-[var(--color-text-secondary)] leading-relaxed">
                     Enter any city or region to build a routed day-by-day itinerary tailored to your dates, travelers, and ₹ budget.
                   </p>
                 </div>
 
-                <div className="flex flex-col sm:flex-row gap-2">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                   <input
                     type="text"
                     value={customDest}
                     onChange={(e) => setCustomDest(e.target.value)}
-                    placeholder="Type a city (e.g. Udaipur, Reykjavik, Hanoi)..."
+                    placeholder="Type a city (e.g. Udaipur, Reykjavik)..."
                     aria-label="Custom destination"
-                    className="flex-1 px-3.5 py-2 rounded-xl bg-[var(--color-surface)] border border-[var(--color-outline-subtle)] text-xs focus:outline-none focus:border-[#005C55] focus-visible:ring-2 focus-visible:ring-[#005C55]"
+                    className="sm:col-span-2 px-3.5 py-2.5 rounded-xl bg-[var(--color-surface)] border border-[var(--color-outline-subtle)] text-xs focus:outline-none focus:border-[#005C55] focus-visible:ring-2 focus-visible:ring-[#005C55]"
                   />
                   <Button
                     onClick={() => {
@@ -244,7 +401,7 @@ export function ExplorePage() {
                       }
                       navigate('/');
                     }}
-                    className="!text-xs shrink-0"
+                    className="!text-xs w-full justify-center"
                   >
                     Plan a custom trip <ArrowRight className="w-3.5 h-3.5" />
                   </Button>
@@ -264,10 +421,19 @@ export function ExplorePage() {
                   ))}
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[var(--color-outline-subtle)] text-[11px] text-[var(--color-text-secondary)]">
-                  <span>1. Pick any city</span>
-                  <span>2. Set dates & ₹ budget</span>
-                  <span>3. Get live route & map</span>
+                <div className="grid grid-cols-3 gap-3 pt-2.5 border-t border-[var(--color-outline-subtle)] text-[11px] text-[var(--color-text-secondary)]">
+                  {[
+                    ['1', 'Pick any city'],
+                    ['2', 'Set dates & ₹'],
+                    ['3', 'Live map route'],
+                  ].map(([n, label]) => (
+                    <div key={n} className="flex items-center gap-2">
+                      <span className="w-5 h-5 rounded-full bg-[#005C55] text-white text-[10px] font-bold flex items-center justify-center shrink-0">
+                        {n}
+                      </span>
+                      <span className="truncate">{label}</span>
+                    </div>
+                  ))}
                 </div>
               </Card>
             )}
@@ -379,6 +545,25 @@ export function ExplorePage() {
         </div>
       )}
 
+      {favToast && (
+        <div
+          role="status"
+          className="fixed bottom-20 left-1/2 -translate-x-1/2 z-40 px-4 py-2 rounded-full bg-[#005C55] text-white text-xs font-semibold shadow-lg animate-fade-in-up"
+        >
+          {favToast}
+        </div>
+      )}
+      {showBackToTop && (
+        <button
+          type="button"
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          aria-label="Back to top"
+          className="fixed bottom-20 sm:bottom-24 right-5 z-30 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[var(--color-surface-card)] border border-[var(--color-outline-subtle)] shadow-md text-xs font-medium text-[var(--color-text-primary)] hover:border-[#005C55] transition-all duration-200 animate-fade-in-up cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#005C55]"
+        >
+          <ArrowUp className="w-3.5 h-3.5" />
+          <span className="hidden sm:inline">Top</span>
+        </button>
+      )}
       <FloatingAIChat />
     </div>
   );

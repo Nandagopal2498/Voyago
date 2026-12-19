@@ -74,13 +74,16 @@ export function PlanningScreen({ tripConfig, progress = 15, isReady, onCancel, o
             </span>
           </div>
 
-          <div className="space-y-1.5">
+          <div className="space-y-2.5">
             <h1 className="font-heading font-bold text-xl sm:text-2xl text-[var(--color-text-primary)]">
               {isReady ? 'Your trip is ready' : 'Voyago is planning your trip...'}
             </h1>
-            <p className="text-xs sm:text-sm text-[var(--color-text-secondary)]">
-              {destination} · {dates} · {travelers} Travelers · {formatINR(budget)} budget
-            </p>
+            <div className="flex flex-wrap items-center justify-center gap-1.5 text-xs">
+              <span className="px-2.5 py-0.5 rounded-full bg-[var(--color-surface-container)] font-medium">{destination}</span>
+              <span className="px-2.5 py-0.5 rounded-full bg-[var(--color-surface-container)]">{dates}</span>
+              <span className="px-2.5 py-0.5 rounded-full bg-[var(--color-surface-container)]">{travelers} {travelers === 1 ? 'traveler' : 'travelers'}</span>
+              <span className="px-2.5 py-0.5 rounded-full bg-[var(--color-surface-container)] tabular-nums font-medium">{formatINR(budget)}</span>
+            </div>
           </div>
 
           <div className="space-y-2 text-left">
@@ -182,7 +185,7 @@ export function PlanningScreen({ tripConfig, progress = 15, isReady, onCancel, o
               onClick={onCancel}
               className="!text-xs"
             >
-              Back / Edit trip
+              Edit trip
             </Button>
           </div>
         </Card>

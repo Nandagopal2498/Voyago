@@ -209,8 +209,8 @@ async function callGemini(
   geminiKey: string,
   signal?: AbortSignal
 ): Promise<Response> {
-  const primary = 'gemini-2.5-flash-lite';
-  const fallback = 'gemini-2.5-flash';
+  const primary = 'gemini-2.5-flash';
+  const fallback = 'gemini-2.5-flash-lite';
   const delays = [1500, 3000];
   let lastRes: Response | null = null;
 
